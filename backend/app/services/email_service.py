@@ -37,25 +37,25 @@ def send_verification_email(to_email: str, name: str, verification_token: str) -
 
     if smtp_user.lower() in _PLACEHOLDER_USERS or smtp_password in _PLACEHOLDER_PASSWORDS:
         print("\n" + "=" * 72)
-        print("[QuadCode Dev Email Fallback] SMTP credentials not configured.")
+        print("[Squadly Dev Email Fallback] SMTP credentials not configured.")
         print(f"To:      {to_email}")
-        print(f"Subject: Verify your QuadCode Gmail account")
+        print(f"Subject: Verify your Squadly Gmail account")
         print(f"Link:    {verify_url}")
         print("=" * 72 + "\n", flush=True)
         return False, "console_fallback"
 
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = "Verify your QuadCode account"
+    msg["Subject"] = "Verify your Squadly account"
     msg["From"] = f"{settings.app_name} <{smtp_user}>"
     msg["To"] = to_email
 
     plain_text = (
         f"Hi {name},\n\n"
-        "Welcome to QuadCode! Please verify your Gmail address to activate your account "
+        "Welcome to Squadly! Please verify your Gmail address to activate your account "
         "before signing in:\n\n"
         f"{verify_url}\n\n"
         "This link expires in 24 hours. If you did not create this account, you can ignore this email.\n\n"
-        "— QuadCode Team"
+        "— Squadly Team"
     )
 
     safe_name = html.escape(name)
@@ -93,7 +93,7 @@ def send_verification_email(to_email: str, name: str, verification_token: str) -
             <a href="{safe_url}" style="color:#0284C7;">{safe_url}</a>
           </p>
           <p style="margin:0;font-size:12px;color:#94A3B8;">
-            This verification link expires in 24 hours. If you didn&apos;t sign up for QuadCode, you can safely ignore this email.
+            This verification link expires in 24 hours. If you didn&apos;t sign up for Squadly, you can safely ignore this email.
           </p>
         </td>
       </tr>
@@ -118,7 +118,7 @@ def send_verification_email(to_email: str, name: str, verification_token: str) -
         logger.exception("Failed to send verification email via SMTP to %s: %s", to_email, exc)
         if settings.environment == "development":
             print("\n" + "=" * 72)
-            print(f"[QuadCode Dev Email Fallback] SMTP send failed ({exc}).")
+            print(f"[Squadly Dev Email Fallback] SMTP send failed ({exc}).")
             print(f"To:   {to_email}")
             print(f"Link: {verify_url}")
             print("=" * 72 + "\n", flush=True)

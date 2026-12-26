@@ -1,6 +1,6 @@
-# QuadCode Dashboard — Design & Architecture Notes
+# Squadly Dashboard — Design & Architecture Notes
 
-A Linear / Vercel / NeetCode-inspired redesign of the **QuadCode** dashboard, built on React, TypeScript (`.ts`/`.tsx` components via Vite), Tailwind CSS, `lucide-react`, Framer Motion, Recharts, and `canvas-confetti`.
+A Linear / Vercel / NeetCode-inspired redesign of the **Squadly** dashboard, built on React, TypeScript (`.ts`/`.tsx` components via Vite), Tailwind CSS, `lucide-react`, Framer Motion, Recharts, and `canvas-confetti`.
 
 > Note: The landing/auth route (`/` & `/auth` in `src/pages/AuthPage.jsx`) was intentionally preserved untouched.
 

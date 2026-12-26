@@ -1,4 +1,4 @@
-"""End-to-end API tests for QuadCode backend."""
+"""End-to-end API tests for Squadly backend."""
 
 import os
 import sys
@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 # Isolate tests in a temporary SQLite DB before importing app modules
-TEST_DB_PATH = Path(__file__).parent / "test_quadcode.db"
+TEST_DB_PATH = Path(__file__).parent / "test_squadly.db"
 os.environ["DATABASE_URL"] = f"sqlite:///{TEST_DB_PATH.as_posix()}"
 os.environ["JUDGE_PROVIDER"] = "mock"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

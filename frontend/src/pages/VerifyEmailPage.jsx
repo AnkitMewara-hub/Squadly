@@ -80,7 +80,7 @@ export default function VerifyEmailPage() {
             <Code2 className="w-4 h-4 text-accent-text" strokeWidth={1.6} />
           </div>
           <span className="text-base font-semibold tracking-tight text-text">
-            QuadCode
+            Squadly
           </span>
         </div>
 

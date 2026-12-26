@@ -1,4 +1,4 @@
-"""Code execution service layer for QuadCode.
+"""Code execution service layer for Squadly.
 
 Supports three clean backends via Settings.judge_provider:
 1. Judge0 REST API (when JUDGE0_API_KEY is configured)
@@ -405,7 +405,7 @@ def _run_harness_subprocess(
 
     Returns ``(parsed_result_dict, error_message, timed_out)``.
     """
-    with tempfile.TemporaryDirectory(prefix="quadcode_run_") as tmpdir:
+    with tempfile.TemporaryDirectory(prefix="squadly_run_") as tmpdir:
         tmp = Path(tmpdir)
         harness_path = tmp / "harness.py"
         payload_path = tmp / "payload.json"
@@ -925,7 +925,7 @@ def execute_stdin_code(
     saw_tle = False
     saw_re = False
 
-    with tempfile.TemporaryDirectory(prefix="quadcode_stdin_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="squadly_stdin_") as tmp:
         script_path = Path(tmp) / "solution.py"
         script_path.write_text(code, encoding="utf-8")
 

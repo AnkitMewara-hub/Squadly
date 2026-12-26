@@ -1,4 +1,4 @@
-"""In-memory WebSocket connection managers for QuadCode.
+"""In-memory WebSocket connection managers for Squadly.
 
 1. `ws_manager`: room-scoped real-time presence, chat, approach pings, and timer sync.
 2. `notify_manager`: user-scoped global notification channel so room invite popups

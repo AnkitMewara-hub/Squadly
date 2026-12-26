@@ -133,7 +133,7 @@ def _serialize_room(db: Session, room: Room, viewer_id: int) -> RoomDetailOut:
         RoomMessageOut(
             id=msg.id,
             user_id=msg.user_id,
-            username=msg.user.username if msg.user else "QuadCode",
+            username=msg.user.username if msg.user else "Squadly",
             message_type=msg.message_type,
             content=msg.content,
             created_at=_to_utc(msg.created_at),

@@ -1,5 +1,5 @@
 /**
- * Shared formatting, pluralization, and grouping helpers for QuadCode.
+ * Shared formatting, pluralization, and grouping helpers for Squadly.
  * Keeps copy consistent, honest, and sentence-cased across every route.
  */
 

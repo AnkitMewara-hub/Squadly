@@ -86,13 +86,13 @@ export default function Sidebar({
         <Link
           to="/dashboard"
           onClick={onCloseMobile}
-          aria-label="QuadCode home"
+          aria-label="Squadly home"
           className="flex items-center gap-2.5 min-w-0 rounded-[8px]"
         >
           <BrandMark size={24} className="shrink-0" />
           {!collapsed && (
             <span className="text-[15px] font-semibold tracking-[-0.02em] text-text truncate">
-              QuadCode
+              Squadly
             </span>
           )}
         </Link>

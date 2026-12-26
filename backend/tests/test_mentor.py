@@ -16,8 +16,8 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-# Support standalone `pytest tests/test_mentor.py` without touching real quadcode.db
-_STANDALONE_DB = Path(__file__).parent / "test_mentor_quadcode.db"
+# Support standalone `pytest tests/test_mentor.py` without touching real squadly.db
+_STANDALONE_DB = Path(__file__).parent / "test_mentor_squadly.db"
 os.environ.setdefault("DATABASE_URL", f"sqlite:///{_STANDALONE_DB.as_posix()}")
 os.environ.setdefault("JUDGE_PROVIDER", "mock")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -115,7 +115,7 @@ def _register_and_auth(client: TestClient, username: str, email: str) -> dict:
 
 @pytest.fixture(scope="module")
 def mentor_client():
-    is_standalone = os.environ.get("DATABASE_URL", "").endswith("test_mentor_quadcode.db")
+    is_standalone = os.environ.get("DATABASE_URL", "").endswith("test_mentor_squadly.db")
     if is_standalone and _STANDALONE_DB.exists():
         _STANDALONE_DB.unlink()
 

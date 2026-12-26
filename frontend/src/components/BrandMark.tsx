@@ -1,5 +1,5 @@
 /**
- * Geometric 4-node QuadCode Brand Mark (zero hardcoded hex — reads CSS variables).
+ * Geometric 4-node Squadly Brand Mark (zero hardcoded hex — reads CSS variables).
  * Symbolizes four peers and connected DSA patterns.
  */
 export default function BrandMark({ size = 24, className = '' }: { size?: number; className?: string }) {

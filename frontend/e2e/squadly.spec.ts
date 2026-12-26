@@ -169,10 +169,10 @@ function luminance(color: string): number {
 async function setupMocks(page: Page, initialTheme: 'dark' | 'light' = 'dark', authenticated = true) {
   await page.addInitScript(
     ({ theme, auth }) => {
-      if (auth) localStorage.setItem('quadcode_token', 'fake-e2e-jwt');
-      else localStorage.removeItem('quadcode_token');
+      if (auth) localStorage.setItem('squadly_token', 'fake-e2e-jwt');
+      else localStorage.removeItem('squadly_token');
       if (!sessionStorage.getItem('__qc_theme_init')) {
-        localStorage.setItem('quadcode_theme_v4', theme);
+        localStorage.setItem('squadly_theme_v4', theme);
         sessionStorage.setItem('__qc_theme_init', '1');
       }
     },

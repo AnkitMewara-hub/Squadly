@@ -1,4 +1,4 @@
-"""QuadCode FastAPI application entrypoint."""
+"""Squadly FastAPI application entrypoint."""
 
 from pathlib import Path
 from contextlib import asynccontextmanager
@@ -21,7 +21,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="QuadCode API",
+    title="Squadly API",
     description="Collaborative Pattern-Based DSA Practice Platform — Think solo. Challenge together.",
     version="1.0.0",
     lifespan=lifespan,

@@ -7,7 +7,7 @@ interface PageHeaderProps {
 }
 
 /**
- * Consistent page header used across every QuadCode view.
+ * Consistent page header used across every Squadly view.
  * No uppercase eyebrows, no marketing taglines, no decorative icons.
  */
 export default function PageHeader({ title, description, actions }: PageHeaderProps) {

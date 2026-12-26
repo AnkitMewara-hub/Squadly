@@ -1,7 +1,7 @@
 import { createContext, useContext, useLayoutEffect, useState } from 'react';
 
 const ThemeContext = createContext(null);
-export const THEME_KEY = 'quadcode_theme_v4';
+export const THEME_KEY = 'squadly_theme_v4';
 
 export function resolveInitialTheme() {
   try {

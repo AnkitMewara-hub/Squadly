@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Canonical 4-level QuadCode Design System tokens (identical to Figma variables)
+        // Canonical 4-level Squadly Design System tokens (identical to Figma variables)
         bg: 'rgb(var(--surface-app) / <alpha-value>)',
         surface: 'rgb(var(--surface-panel) / <alpha-value>)',
         raised: 'rgb(var(--surface-raised) / <alpha-value>)',

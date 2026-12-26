@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const TOKEN_KEY = 'quadcode_token';
+const TOKEN_KEY = 'squadly_token';
 
 const api = axios.create({
   baseURL: '/', // Relative paths proxied cleanly via vite.config.js

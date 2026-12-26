@@ -1,4 +1,4 @@
-"""SQLAlchemy ORM models for QuadCode.
+"""SQLAlchemy ORM models for Squadly.
 
 Schema hierarchy:
 - Auth & Profile: User, PasswordResetToken, StudentProfile

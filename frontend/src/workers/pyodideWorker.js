@@ -1,6 +1,6 @@
 /* global importScripts */
 /**
- * Client-side Pyodide Web Worker for QuadCode's AI DSA Mentor.
+ * Client-side Pyodide Web Worker for Squadly's AI DSA Mentor.
  * Runs student Python completely inside the browser WASM sandbox — never on the API.
  */
 

@@ -1,1 +1,1 @@
-# QuadCode backend package
+# Squadly backend package

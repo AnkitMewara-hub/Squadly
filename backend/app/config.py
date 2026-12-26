@@ -1,4 +1,4 @@
-"""Centralized environment-driven configuration for QuadCode."""
+"""Centralized environment-driven configuration for Squadly."""
 
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -7,15 +7,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Application settings loaded from environment variables or .env file."""
 
-    app_name: str = "QuadCode"
+    app_name: str = "Squadly"
     environment: str = "development"
     debug: bool = True
 
     # SQLite locally, easily swappable to PostgreSQL via env var
-    database_url: str = "sqlite:///./quadcode.db"
+    database_url: str = "sqlite:///./squadly.db"
 
     # Security / JWT (always override SECRET_KEY in .env for production)
-    secret_key: str = "dev-only-quadcode-secret-change-in-production"
+    secret_key: str = "dev-only-squadly-secret-change-in-production"
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 1440  # 24 hours
 

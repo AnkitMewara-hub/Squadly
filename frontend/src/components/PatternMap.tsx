@@ -81,7 +81,7 @@ interface PatternMapProps {
 }
 
 /**
- * Signature QuadCode Pattern Map: vertical spine branching cleanly across levels.
+ * Signature Squadly Pattern Map: vertical spine branching cleanly across levels.
  */
 export default function PatternMap({
   patterns,

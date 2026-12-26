@@ -1,4 +1,4 @@
-"""Pydantic v2 request and response schemas for QuadCode."""
+"""Pydantic v2 request and response schemas for Squadly."""
 
 from datetime import datetime
 from typing import Any, Literal

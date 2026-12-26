@@ -47,7 +47,7 @@ function getBreadcrumb(pathname: string): { section: string; page: string } {
   if (pathname.startsWith('/contest')) return { section: 'Practice', page: 'Timed contests' };
   if (pathname.startsWith('/mock')) return { section: 'Practice', page: 'Mock tests' };
   if (pathname === '/profile') return { section: 'Account', page: 'Profile' };
-  return { section: 'QuadCode', page: 'Home' };
+  return { section: 'Squadly', page: 'Home' };
 }
 
 interface TopbarProps {
@@ -224,7 +224,7 @@ export default function Topbar({ showSidebar, onOpenMobile }: TopbarProps) {
           ) : (
             <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
               <BrandMark size={22} />
-              <span className="text-[14px] font-semibold text-text hidden sm:inline">QuadCode</span>
+              <span className="text-[14px] font-semibold text-text hidden sm:inline">Squadly</span>
             </Link>
           )}
 

@@ -388,7 +388,7 @@ export default function AuthPage() {
       <header className="h-[56px] px-6 flex items-center justify-between border-b border-border bg-surface-panel/80">
         <div className="flex items-center gap-2.5">
           <BrandMark size={24} />
-          <span className="text-[15px] font-semibold tracking-[-0.02em] text-text">QuadCode</span>
+          <span className="text-[15px] font-semibold tracking-[-0.02em] text-text">Squadly</span>
         </div>
         <button
           type="button"

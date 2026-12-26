@@ -59,12 +59,12 @@ export default [
     },
     plugins: {
       'react-hooks': reactHooks,
-      quadcode: noHardcodedColorsPlugin,
+      squadly: noHardcodedColorsPlugin,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-hooks/set-state-in-effect': 'off',
-      'quadcode/no-hardcoded-colors': 'error',
+      'squadly/no-hardcoded-colors': 'error',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       'no-unused-vars': 'off',
@@ -81,7 +81,7 @@ export default [
       },
     },
     rules: {
-      'quadcode/no-hardcoded-colors': 'off',
+      'squadly/no-hardcoded-colors': 'off',
     },
   },
 ];

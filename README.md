@@ -1,4 +1,4 @@
-# QuadCode
+# Squadly
 
 > A collaborative, pattern-based Data Structures & Algorithms (DSA) practice platform where **4 students at a similar level** learn together instead of grinding alone.
 
@@ -17,7 +17,7 @@ Built and maintained by [**AnkitMewara-hub**](https://github.com/AnkitMewara-hub
 
 ## 1. Project Overview & Pod Workflow
 
-QuadCode turns solo interview prep into structured peer learning. Instead of dumping students into thousands of unorganized problems, everything follows a clear **Topic → Pattern → Level** progression (e.g., *Arrays → Two Pointers → Level 1, 2, 3*) alongside company-specific prep and realistic assessments.
+Squadly turns solo interview prep into structured peer learning. Instead of dumping students into thousands of unorganized problems, everything follows a clear **Topic → Pattern → Level** progression (e.g., *Arrays → Two Pointers → Level 1, 2, 3*) alongside company-specific prep and realistic assessments.
 
 ### How a 4-Person DSA Pod Works
 
@@ -54,7 +54,7 @@ QuadCode turns solo interview prep into structured peer learning. Instead of dum
 | **Python 3 + FastAPI** | Async REST API framework powering auth, DSA problem bank, code judge, squad rooms, contests, mock tests, company tracks, and optional AI Mentor routes. |
 | **Uvicorn** | ASGI server running the FastAPI application locally and on Render. |
 | **SQLAlchemy** | ORM modeling users, topics/patterns/problems, submissions, squad rooms, join requests, matchmaking queue, contests, mock tests, company tracks, and mentor telemetry. |
-| **SQLite** | Zero-config local development database (`quadcode.db`, ignored by Git). Schema is structured to migrate cleanly to PostgreSQL via `DATABASE_URL`. |
+| **SQLite** | Zero-config local development database (`squadly.db`, ignored by Git). Schema is structured to migrate cleanly to PostgreSQL via `DATABASE_URL`. |
 | **Pydantic / `pydantic-settings`** | Request/response validation and environment-driven configuration (`app/config.py`). |
 | **JWT (`python-jose`) + `bcrypt`/`passlib`** | Password hashing and stateless bearer-token authentication for protected API routes. |
 | **Google Auth (`google-auth`) + SMTP (`smtplib`)** | Server-side verification of Google OAuth ID tokens and email verification link delivery (with local terminal link fallback when SMTP is unset). |
@@ -97,8 +97,8 @@ QuadCode turns solo interview prep into structured peer learning. Instead of dum
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/AnkitMewara-hub/quadcode.git
-cd quadcode
+git clone https://github.com/AnkitMewara-hub/Squadly.git
+cd Squadly
 ```
 
 ### Step 2: Configure & Start the Backend
@@ -131,7 +131,7 @@ cp .env.example .env
 Edit `backend/.env` with your local values (never commit `.env`):
 
 ```env
-DATABASE_URL=sqlite:///./quadcode.db
+DATABASE_URL=sqlite:///./squadly.db
 SECRET_KEY=replace-with-a-strong-random-secret
 JUDGE_PROVIDER=auto
 FRONTEND_URL=http://127.0.0.1:5173
@@ -218,7 +218,7 @@ This setup hosts the **FastAPI backend on Render (free tier)** and the **React/V
 ### Part A: Deploy Backend on Render (Free Tier)
 
 1. Push your repository to GitHub (confirm `.env`, `*.db`, `.venv/`, and `node_modules/` are **not** committed).
-2. Sign in to [Render](https://render.com) → **New +** → **Web Service** → connect your `quadcode` repo.
+2. Sign in to [Render](https://render.com) → **New +** → **Web Service** → connect your `squadly` repo.
 3. Configure the service:
    - **Root Directory:** `backend`
    - **Runtime:** `Python 3`
@@ -236,23 +236,23 @@ This setup hosts the **FastAPI backend on Render (free tier)** and the **React/V
    | Variable | Value / Notes |
    | --- | --- |
    | `SECRET_KEY` | Strong random string (generate one; never reuse dev secrets) |
-   | `DATABASE_URL` | `sqlite:///./quadcode.db` for quick testing, or a hosted PostgreSQL URL for persistent storage (Render free tier has an ephemeral filesystem — SQLite resets on redeploy/spin-down) |
-   | `FRONTEND_URL` | Your Vercel production URL, e.g. `https://quadcode.vercel.app` (used for CORS and email verification links) |
+   | `DATABASE_URL` | `sqlite:///./squadly.db` for quick testing, or a hosted PostgreSQL URL for persistent storage (Render free tier has an ephemeral filesystem — SQLite resets on redeploy/spin-down) |
+   | `FRONTEND_URL` | Your Vercel production URL, e.g. `https://squadly.vercel.app` (used for CORS and email verification links) |
    | `JUDGE_PROVIDER` | `mock` or your configured external judge provider (`judge0` / `onlinecompiler`) + matching API keys |
    | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | Your SMTP settings for real verification emails |
    | `GOOGLE_CLIENT_ID` | Your Google OAuth Web Client ID (if using Google Sign-In) |
    | `MENTOR_ENABLED` | `false` (default) or `true` with `GEMINI_API_KEY` and `GEMINI_MODEL` |
 
 5. Deploy and note your live backend URL, e.g.:
-   - HTTPS API URL: `https://quadcode-api.onrender.com`
-   - WebSocket URL: `wss://quadcode-api.onrender.com`
+   - HTTPS API URL: `https://squadly-api.onrender.com`
+   - WebSocket URL: `wss://squadly-api.onrender.com`
 6. Verify `https://<your-render-service>.onrender.com/health` returns `{"status": "ok"}`.
 
 > **Render free tier notes:** Free services sleep after inactivity (the first request may take ~30–60s to wake up). If you need data to survive restarts/redeploys, connect a managed PostgreSQL database via `DATABASE_URL` instead of local SQLite.
 
 ### Part B: Deploy Frontend on Vercel (Free Tier)
 
-1. Sign in to [Vercel](https://vercel.com) → **Add New…** → **Project** → import your `quadcode` repo.
+1. Sign in to [Vercel](https://vercel.com) → **Add New…** → **Project** → import your `squadly` repo.
 2. Configure the project:
    - **Framework Preset:** `Vite`
    - **Root Directory:** `frontend`
@@ -262,14 +262,14 @@ This setup hosts the **FastAPI backend on Render (free tier)** and the **React/V
 
    | Variable | Example Value | Role |
    | --- | --- | --- |
-   | `VITE_API_URL` | `https://quadcode-api.onrender.com` | Backend REST API base URL for deployed builds (ensure your Axios client reads it or configure `vercel.json` rewrites) |
-   | `VITE_WS_URL` | `wss://quadcode-api.onrender.com` | Backend WebSocket base URL (`wss://` for HTTPS origins) for live pod rooms, whiteboard sync, and contest leaderboards |
+   | `VITE_API_URL` | `https://squadly-api.onrender.com` | Backend REST API base URL for deployed builds (ensure your Axios client reads it or configure `vercel.json` rewrites) |
+   | `VITE_WS_URL` | `wss://squadly-api.onrender.com` | Backend WebSocket base URL (`wss://` for HTTPS origins) for live pod rooms, whiteboard sync, and contest leaderboards |
    | `VITE_GOOGLE_CLIENT_ID` | `<your-client-id>.apps.googleusercontent.com` | Must match `GOOGLE_CLIENT_ID` on Render |
    | `VITE_MENTOR_ENABLED` | `false` | Leave `false` unless `MENTOR_ENABLED=true` on Render |
 
    > **Important:** Vite's `vite.config.js` dev proxy only runs locally during `npm run dev`. In production on Vercel, make sure your API/WebSocket client reads `VITE_API_URL` / `VITE_WS_URL` (or add `frontend/vercel.json` rewrites for REST endpoints; WebSockets must still connect directly to `wss://<your-render-service>.onrender.com`).
 
-4. Click **Deploy** and note your Vercel URL (e.g., `https://quadcode.vercel.app`).
+4. Click **Deploy** and note your Vercel URL (e.g., `https://squadly.vercel.app`).
 5. Go back to **Render** and set `FRONTEND_URL` to your exact Vercel URL (no trailing slash), then redeploy/restart the backend so CORS and verification links point to production.
 
 ### Part C: Post-Deployment Checklist (Google OAuth & Verification)

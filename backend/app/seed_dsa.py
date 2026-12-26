@@ -1,4 +1,4 @@
-"""Idempotent database seed script for QuadCode.
+"""Idempotent database seed script for Squadly.
 
 Seeds:
 1. Structured Topics -> Patterns -> Leveled Problems (Arrays: Two Pointers,
@@ -452,13 +452,13 @@ SEED_DATA[1]["patterns"].append(EXTRA_DP_2D_PATTERN)
 SEED_DATA.extend(EXTRA_TOPICS)
 
 DEMO_PEERS = [
-    ("Aarav Mehta", "aarav_py", "aarav@demo.quadcode.dev", "Python", "Intermediate", 7, 0.82, 0.78, 0.65, 0.45),
-    ("Maya Lin", "maya_cpp", "maya@demo.quadcode.dev", "C++", "Advanced", 14, 0.92, 0.88, 0.84, 0.76),
-    ("Rohan Verma", "rohan_java", "rohan@demo.quadcode.dev", "Java", "Intermediate", 5, 0.71, 0.68, 0.60, 0.42),
-    ("Sofia Reyes", "sofia_py", "sofia@demo.quadcode.dev", "Python", "Beginner", 3, 0.45, 0.40, 0.30, 0.18),
-    ("Kabir Nair", "kabir_py", "kabir@demo.quadcode.dev", "Python", "Advanced", 21, 0.90, 0.85, 0.88, 0.80),
-    ("Liam Chen", "liam_cpp", "liam@demo.quadcode.dev", "C++", "Beginner", 2, 0.48, 0.35, 0.38, 0.25),
-    ("Diya Kapoor", "diya_java", "diya@demo.quadcode.dev", "Java", "Advanced", 11, 0.86, 0.79, 0.77, 0.70),
+    ("Aarav Mehta", "aarav_py", "aarav@demo.squadly.dev", "Python", "Intermediate", 7, 0.82, 0.78, 0.65, 0.45),
+    ("Maya Lin", "maya_cpp", "maya@demo.squadly.dev", "C++", "Advanced", 14, 0.92, 0.88, 0.84, 0.76),
+    ("Rohan Verma", "rohan_java", "rohan@demo.squadly.dev", "Java", "Intermediate", 5, 0.71, 0.68, 0.60, 0.42),
+    ("Sofia Reyes", "sofia_py", "sofia@demo.squadly.dev", "Python", "Beginner", 3, 0.45, 0.40, 0.30, 0.18),
+    ("Kabir Nair", "kabir_py", "kabir@demo.squadly.dev", "Python", "Advanced", 21, 0.90, 0.85, 0.88, 0.80),
+    ("Liam Chen", "liam_cpp", "liam@demo.squadly.dev", "C++", "Beginner", 2, 0.48, 0.35, 0.38, 0.25),
+    ("Diya Kapoor", "diya_java", "diya@demo.squadly.dev", "Java", "Advanced", 11, 0.86, 0.79, 0.77, 0.70),
 ]
 
 
@@ -579,7 +579,7 @@ def main() -> None:
     init_db()
     with SessionLocal() as db:
         summary = seed_database(db)
-    print(f"QuadCode seed complete: {summary}")
+    print(f"Squadly seed complete: {summary}")
 
 
 if __name__ == "__main__":
