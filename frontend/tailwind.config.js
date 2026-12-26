@@ -1,0 +1,96 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        // Canonical 4-level QuadCode Design System tokens (identical to Figma variables)
+        bg: 'rgb(var(--surface-app) / <alpha-value>)',
+        surface: 'rgb(var(--surface-panel) / <alpha-value>)',
+        raised: 'rgb(var(--surface-raised) / <alpha-value>)',
+        overlay: 'rgb(var(--surface-overlay) / <alpha-value>)',
+        'surface-app': 'rgb(var(--surface-app) / <alpha-value>)',
+        'surface-panel': 'rgb(var(--surface-panel) / <alpha-value>)',
+        'surface-raised': 'rgb(var(--surface-raised) / <alpha-value>)',
+        'surface-overlay': 'rgb(var(--surface-overlay) / <alpha-value>)',
+        border: 'rgb(var(--border-default) / <alpha-value>)',
+        'border-subtle': 'rgb(var(--border-subtle) / <alpha-value>)',
+        'border-strong': 'rgb(var(--border-strong) / <alpha-value>)',
+        text: 'rgb(var(--text-primary) / <alpha-value>)',
+        'text-secondary': 'rgb(var(--text-secondary) / <alpha-value>)',
+        'text-muted': 'rgb(var(--text-muted) / <alpha-value>)',
+        'text-subtle': 'rgb(var(--text-muted) / <alpha-value>)',
+        accent: {
+          DEFAULT: 'rgb(var(--accent-primary) / <alpha-value>)',
+          hover: 'rgb(var(--accent-primary-hover) / <alpha-value>)',
+          fg: 'rgb(var(--accent-primary-fg) / <alpha-value>)',
+          text: 'rgb(var(--accent-primary-text) / <alpha-value>)',
+          soft: 'rgb(var(--accent-primary) / 0.14)',
+        },
+        achievement: {
+          DEFAULT: 'rgb(var(--accent-achievement) / <alpha-value>)',
+          soft: 'rgb(var(--accent-achievement) / 0.14)',
+        },
+        easy: 'rgb(var(--difficulty-easy) / <alpha-value>)',
+        medium: 'rgb(var(--difficulty-medium) / <alpha-value>)',
+        hard: 'rgb(var(--difficulty-hard) / <alpha-value>)',
+        // Semantic aliases used across pages
+        background: 'rgb(var(--surface-app) / <alpha-value>)',
+        foreground: 'rgb(var(--text-primary) / <alpha-value>)',
+        card: {
+          DEFAULT: 'rgb(var(--surface-raised) / <alpha-value>)',
+          foreground: 'rgb(var(--text-primary) / <alpha-value>)',
+        },
+        sidebar: 'rgb(var(--surface-panel) / <alpha-value>)',
+        topbar: 'rgb(var(--surface-panel) / <alpha-value>)',
+        elevated: 'rgb(var(--surface-raised) / <alpha-value>)',
+        muted: {
+          DEFAULT: 'rgb(var(--surface-raised) / <alpha-value>)',
+          foreground: 'rgb(var(--text-muted) / <alpha-value>)',
+        },
+        input: 'rgb(var(--surface-app) / <alpha-value>)',
+        primary: {
+          DEFAULT: 'rgb(var(--accent-primary) / <alpha-value>)',
+          hover: 'rgb(var(--accent-primary-hover) / <alpha-value>)',
+          foreground: 'rgb(var(--accent-primary-fg) / <alpha-value>)',
+          text: 'rgb(var(--accent-primary-text) / <alpha-value>)',
+        },
+        avatar: {
+          bg: 'rgb(var(--avatar-bg) / <alpha-value>)',
+          fg: 'rgb(var(--avatar-fg) / <alpha-value>)',
+        },
+        success: 'rgb(var(--difficulty-easy) / <alpha-value>)',
+        warning: 'rgb(var(--difficulty-medium) / <alpha-value>)',
+        danger: 'rgb(var(--difficulty-hard) / <alpha-value>)',
+        streak: 'rgb(var(--accent-achievement) / <alpha-value>)',
+      },
+      fontFamily: {
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'Cascadia Code', 'Consolas', 'monospace'],
+      },
+      fontSize: {
+        meta: ['12px', { lineHeight: '1.4' }],
+        secondary: ['13px', { lineHeight: '1.45' }],
+        body: ['14px', { lineHeight: '1.5' }],
+        section: ['16px', { lineHeight: '1.35', letterSpacing: '-0.015em' }],
+        page: ['20px', { lineHeight: '1.3', letterSpacing: '-0.02em' }],
+        stat: ['32px', { lineHeight: '1.1', letterSpacing: '-0.03em' }],
+        hero: ['44px', { lineHeight: '1.12', letterSpacing: '-0.025em' }],
+      },
+      borderRadius: {
+        control: '8px',
+        panel: '12px',
+        dialog: '16px',
+      },
+      boxShadow: {
+        panel: 'var(--shadow-panel)',
+        raised: 'var(--shadow-raised)',
+        dialog: 'var(--shadow-dialog)',
+        node: 'var(--shadow-node)',
+      },
+    },
+  },
+  plugins: [],
+};
